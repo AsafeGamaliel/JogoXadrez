@@ -10,6 +10,7 @@
 public class PainelRegras extends javax.swing.JPanel {
     
     private JanelaPrincipal janela;
+    private MiniTabuleiroRegras miniTabuleiro;
 
     /**
      * Creates new form PainelRegras
@@ -17,6 +18,68 @@ public class PainelRegras extends javax.swing.JPanel {
     public PainelRegras(JanelaPrincipal janela) {
         initComponents();
         this.janela = janela;
+        
+        miniTabuleiro = new MiniTabuleiroRegras();
+        painelCentroTabuleiro.add(miniTabuleiro);
+
+        // Inicia mostrando a regra do Peão por padrão
+        selecionarRegra("\u2659", "PEÃO",
+            "MOVIMENTO:\nMove-se apenas para frente, uma casa por vez. No seu primeiro lance da partida, pode avançar duas casas.\n\n" +
+            "CAPTURA (Em vermelho):\nCaptura peças adversárias apenas uma casa na diagonal à frente. Nunca captura para frente."
+        );
+        
+        aplicarHoverOpacidade(btnVoltar);
+        aplicarHoverOpacidade(btnMovimentoPeao);
+        aplicarHoverOpacidade(btnMovimentoTorre);
+        aplicarHoverOpacidade(btnMovimentoCavalo);
+        aplicarHoverOpacidade(btnMovimentoBispo);
+        aplicarHoverOpacidade(btnMovimentoRainha);
+        aplicarHoverOpacidade(btnMovimentoRei);
+    }
+    
+    private void selecionarRegra(String simbolo, String titulo, String descricao) {
+        miniTabuleiro.mostrarPeca(simbolo);
+        lblNomePeca.setText(simbolo + " " + titulo);
+        textAreaRegras.setText(descricao);
+    }
+    
+    private void aplicarHoverOpacidade(javax.swing.JButton botao) {
+        java.awt.Color corOriginal = botao.getBackground();
+
+        java.awt.Color corTransparente = new java.awt.Color(
+            corOriginal.getRed(),
+            corOriginal.getGreen(),
+            corOriginal.getBlue(),
+            170 
+        );
+
+        botao.setContentAreaFilled(false);
+        botao.setOpaque(false);
+        botao.setFocusPainted(false);
+        botao.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+        botao.setUI(new javax.swing.plaf.basic.BasicButtonUI() {
+            @Override
+            public void paint(java.awt.Graphics g, javax.swing.JComponent c) {
+                g.setColor(botao.getBackground());
+                g.fillRect(0, 0, c.getWidth(), c.getHeight());
+                super.paint(g, c);
+            }
+        });
+
+        botao.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                botao.setBackground(corTransparente); // Diminui a opacidade
+                botao.repaint();
+            }
+
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                botao.setBackground(corOriginal); // Volta para 100% opaco
+                botao.repaint();
+            }
+        });
     }
 
     /**
@@ -28,31 +91,141 @@ public class PainelRegras extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        painelTopo = new javax.swing.JPanel();
+        lblTituloRegras = new javax.swing.JLabel();
         btnVoltar = new javax.swing.JButton();
+        lblAjustaTituloDeRegras = new javax.swing.JLabel();
+        painelCentroTabuleiro = new javax.swing.JPanel();
+        painelInfoPecas = new javax.swing.JPanel();
+        lblNomePeca = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        textAreaRegras = new javax.swing.JTextArea();
+        painelOpcaoPecas = new javax.swing.JPanel();
+        btnMovimentoPeao = new javax.swing.JButton();
+        btnMovimentoTorre = new javax.swing.JButton();
+        btnMovimentoCavalo = new javax.swing.JButton();
+        btnMovimentoBispo = new javax.swing.JButton();
+        btnMovimentoRainha = new javax.swing.JButton();
+        btnMovimentoRei = new javax.swing.JButton();
 
-        setBackground(new java.awt.Color(0, 204, 0));
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 100, Short.MAX_VALUE)
+        );
+
         setOpaque(true);
         setPreferredSize(new java.awt.Dimension(800, 600));
+        setLayout(new java.awt.BorderLayout());
 
+        painelTopo.setBackground(new java.awt.Color(120, 200, 255));
+        painelTopo.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        painelTopo.setLayout(new java.awt.BorderLayout());
+
+        lblTituloRegras.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTituloRegras.setForeground(new java.awt.Color(255, 255, 255));
+        lblTituloRegras.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloRegras.setText("REGRAS E MOVIMENTOS");
+        painelTopo.add(lblTituloRegras, java.awt.BorderLayout.CENTER);
+
+        btnVoltar.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btnVoltar.setForeground(new java.awt.Color(255, 255, 255));
         btnVoltar.setText("VOLTAR");
+        btnVoltar.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
         btnVoltar.addActionListener(this::btnVoltarActionPerformed);
+        painelTopo.add(btnVoltar, java.awt.BorderLayout.WEST);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnVoltar)
-                .addContainerGap(716, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnVoltar)
-                .addContainerGap(567, Short.MAX_VALUE))
-        );
+        lblAjustaTituloDeRegras.setPreferredSize(new java.awt.Dimension(117, 16));
+        painelTopo.add(lblAjustaTituloDeRegras, java.awt.BorderLayout.EAST);
+
+        add(painelTopo, java.awt.BorderLayout.NORTH);
+
+        painelCentroTabuleiro.setLayout(new java.awt.GridBagLayout());
+        add(painelCentroTabuleiro, java.awt.BorderLayout.CENTER);
+
+        painelInfoPecas.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        painelInfoPecas.setPreferredSize(new java.awt.Dimension(320, 100));
+        painelInfoPecas.setLayout(new java.awt.BorderLayout());
+
+        lblNomePeca.setBackground(new java.awt.Color(70, 160, 240));
+        lblNomePeca.setFont(new java.awt.Font("Segoe UI Symbol", 1, 24)); // NOI18N
+        lblNomePeca.setForeground(new java.awt.Color(255, 255, 255));
+        lblNomePeca.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblNomePeca.setText("Nome da peça");
+        painelInfoPecas.add(lblNomePeca, java.awt.BorderLayout.NORTH);
+
+        textAreaRegras.setEditable(false);
+        textAreaRegras.setBackground(new java.awt.Color(255, 255, 255));
+        textAreaRegras.setColumns(20);
+        textAreaRegras.setForeground(new java.awt.Color(0, 0, 0));
+        textAreaRegras.setLineWrap(true);
+        textAreaRegras.setRows(5);
+        textAreaRegras.setWrapStyleWord(true);
+        textAreaRegras.setOpaque(false);
+        jScrollPane1.setViewportView(textAreaRegras);
+
+        painelInfoPecas.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
+        add(painelInfoPecas, java.awt.BorderLayout.EAST);
+
+        painelOpcaoPecas.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        painelOpcaoPecas.setLayout(new java.awt.GridLayout(1, 6, 20, 0));
+
+        btnMovimentoPeao.setBackground(new java.awt.Color(70, 160, 240));
+        btnMovimentoPeao.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        btnMovimentoPeao.setForeground(new java.awt.Color(255, 255, 255));
+        btnMovimentoPeao.setText("PEÃO");
+        btnMovimentoPeao.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        btnMovimentoPeao.addActionListener(this::btnMovimentoPeaoActionPerformed);
+        painelOpcaoPecas.add(btnMovimentoPeao);
+
+        btnMovimentoTorre.setBackground(new java.awt.Color(70, 160, 240));
+        btnMovimentoTorre.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        btnMovimentoTorre.setForeground(new java.awt.Color(255, 255, 255));
+        btnMovimentoTorre.setText("TORRE");
+        btnMovimentoTorre.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        btnMovimentoTorre.addActionListener(this::btnMovimentoTorreActionPerformed);
+        painelOpcaoPecas.add(btnMovimentoTorre);
+
+        btnMovimentoCavalo.setBackground(new java.awt.Color(70, 160, 240));
+        btnMovimentoCavalo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        btnMovimentoCavalo.setForeground(new java.awt.Color(255, 255, 255));
+        btnMovimentoCavalo.setText("CAVALO");
+        btnMovimentoCavalo.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        btnMovimentoCavalo.addActionListener(this::btnMovimentoCavaloActionPerformed);
+        painelOpcaoPecas.add(btnMovimentoCavalo);
+
+        btnMovimentoBispo.setBackground(new java.awt.Color(70, 160, 240));
+        btnMovimentoBispo.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        btnMovimentoBispo.setForeground(new java.awt.Color(255, 255, 255));
+        btnMovimentoBispo.setText("BISPO");
+        btnMovimentoBispo.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        btnMovimentoBispo.addActionListener(this::btnMovimentoBispoActionPerformed);
+        painelOpcaoPecas.add(btnMovimentoBispo);
+
+        btnMovimentoRainha.setBackground(new java.awt.Color(70, 160, 240));
+        btnMovimentoRainha.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        btnMovimentoRainha.setForeground(new java.awt.Color(255, 255, 255));
+        btnMovimentoRainha.setText("RAINHA");
+        btnMovimentoRainha.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        btnMovimentoRainha.addActionListener(this::btnMovimentoRainhaActionPerformed);
+        painelOpcaoPecas.add(btnMovimentoRainha);
+
+        btnMovimentoRei.setBackground(new java.awt.Color(70, 160, 240));
+        btnMovimentoRei.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        btnMovimentoRei.setForeground(new java.awt.Color(255, 255, 255));
+        btnMovimentoRei.setText("REI");
+        btnMovimentoRei.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        btnMovimentoRei.addActionListener(this::btnMovimentoReiActionPerformed);
+        painelOpcaoPecas.add(btnMovimentoRei);
+
+        add(painelOpcaoPecas, java.awt.BorderLayout.PAGE_END);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
@@ -60,8 +233,66 @@ public class PainelRegras extends javax.swing.JPanel {
         janela.mostrarTela("menu");
     }//GEN-LAST:event_btnVoltarActionPerformed
 
+    private void btnMovimentoPeaoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMovimentoPeaoActionPerformed
+        // TODO add your handling code here:
+        selecionarRegra("\u2659", "PEÃO",
+        "MOVIMENTO:\nMove-se apenas para frente, uma casa por vez. No primeiro lance, pode avançar duas casas.\n\n" +
+        "CAPTURA:\nCaptura uma casa na diagonal à frente (casas em vermelho)."
+    );
+    }//GEN-LAST:event_btnMovimentoPeaoActionPerformed
+
+    private void btnMovimentoTorreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMovimentoTorreActionPerformed
+        // TODO add your handling code here:
+        selecionarRegra("\u2656", "TORRE",
+        "MOVIMENTO E CAPTURA:\nMove-se e captura em linhas retas (horizontal e vertical) por quantas casas livres desejar. Não pode pular peças."
+        );
+    }//GEN-LAST:event_btnMovimentoTorreActionPerformed
+
+    private void btnMovimentoCavaloActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMovimentoCavaloActionPerformed
+        // TODO add your handling code here:
+        selecionarRegra("\u2658", "CAVALO",
+        "MOVIMENTO E CAPTURA:\nMove-se em formato de 'L' (duas casas em uma direção e uma para o lado). É a única peça que pode pular sobre outras peças."
+        );
+    }//GEN-LAST:event_btnMovimentoCavaloActionPerformed
+
+    private void btnMovimentoBispoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMovimentoBispoActionPerformed
+        // TODO add your handling code here:
+        selecionarRegra("\u2657", "BISPO",
+        "MOVIMENTO E CAPTURA:\nMove-se e captura apenas nas diagonais, por quantas casas livres quiser. Cada bispo permanece sempre na cor de casa em que começou."
+        );
+    }//GEN-LAST:event_btnMovimentoBispoActionPerformed
+
+    private void btnMovimentoRainhaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMovimentoRainhaActionPerformed
+        // TODO add your handling code here:
+        selecionarRegra("\u2655", "RAINHA (DAMA)",
+        "MOVIMENTO E CAPTURA:\nÉ a peça mais poderosa. Combina os movimentos da Torre e do Bispo, andando em linha reta ou diagonal por quantas casas quiser."
+        );
+    }//GEN-LAST:event_btnMovimentoRainhaActionPerformed
+
+    private void btnMovimentoReiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMovimentoReiActionPerformed
+        // TODO add your handling code here:
+        selecionarRegra("\u2654", "REI",
+        "MOVIMENTO E CAPTURA:\nMove-se e captura apenas uma casa em qualquer direção. Nunca pode se mover para uma casa ameaçada (xeque)."
+    );
+    }//GEN-LAST:event_btnMovimentoReiActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnMovimentoBispo;
+    private javax.swing.JButton btnMovimentoCavalo;
+    private javax.swing.JButton btnMovimentoPeao;
+    private javax.swing.JButton btnMovimentoRainha;
+    private javax.swing.JButton btnMovimentoRei;
+    private javax.swing.JButton btnMovimentoTorre;
     private javax.swing.JButton btnVoltar;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblAjustaTituloDeRegras;
+    private javax.swing.JLabel lblNomePeca;
+    private javax.swing.JLabel lblTituloRegras;
+    private javax.swing.JPanel painelCentroTabuleiro;
+    private javax.swing.JPanel painelInfoPecas;
+    private javax.swing.JPanel painelOpcaoPecas;
+    private javax.swing.JPanel painelTopo;
+    private javax.swing.JTextArea textAreaRegras;
     // End of variables declaration//GEN-END:variables
 }

@@ -24,6 +24,10 @@ public class PainelTabuleiro extends javax.swing.JPanel {
     
     private String telaOrigem = "menu";
     private String[][] desafioAtual = null;
+    
+    private String nomeBrancas = "Brancas";
+    private String nomePretas = "Pretas";
+
 
     /**
      * Creates new form PainelTabuleiro
@@ -119,20 +123,21 @@ public class PainelTabuleiro extends javax.swing.JPanel {
     
 //    muda a cor do label de vez do jogador
     private void atualizarVisualTurno(boolean vezDasBrancas) {
-    lblVezJogador.setOpaque(true);
+        lblUltimoMovimento.setForeground(java.awt.Color.BLACK);
+        lblVezJogador.setOpaque(true);
 
-    if (vezDasBrancas) {
-        lblVezJogador.setText("VEZ: BRANCAS \u2659");
-        lblVezJogador.setBackground(java.awt.Color.WHITE);
-        lblVezJogador.setForeground(new java.awt.Color(70,160,240));
-        painelInfo.setBackground(java.awt.Color.WHITE);
-    } else {
-        lblVezJogador.setText("VEZ: PRETAS \u265F");
-        lblVezJogador.setBackground(java.awt.Color.BLACK);
-        lblVezJogador.setForeground(new java.awt.Color(70,160,240)); 
-        painelInfo.setBackground(java.awt.Color.BLACK);
+        if (vezDasBrancas) {
+            lblVezJogador.setText("VEZ: " + nomeBrancas + " \u2659");
+            lblVezJogador.setBackground(java.awt.Color.WHITE);
+            lblVezJogador.setForeground(new java.awt.Color(70,160,240));
+            painelInfo.setBackground(java.awt.Color.WHITE);
+        } else {
+            lblVezJogador.setText("VEZ: "+ nomePretas +" \u265F");
+            lblVezJogador.setBackground(java.awt.Color.BLACK);
+            lblVezJogador.setForeground(new java.awt.Color(70,160,240)); 
+            painelInfo.setBackground(java.awt.Color.BLACK);
+        }
     }
-}
     
 //    Verifica se já existe um jogo iniciado (tempo maior que 0)
     public boolean temJogoEmAndamento() {
@@ -186,29 +191,83 @@ public class PainelTabuleiro extends javax.swing.JPanel {
         }
     }
     
-public void iniciarDesafio(String[][] matrizDesafio, String nomeDesafio) {
-    this.telaOrigem = "desafios"; // Avisa que o botão Voltar deve retornar para Desafios
-    this.desafioAtual = matrizDesafio;
+    public void iniciarDesafio(String[][] matrizDesafio, String nomeDesafio) {
+        this.telaOrigem = "desafios"; // Avisa que o botão Voltar deve retornar para Desafios
+        this.desafioAtual = matrizDesafio;
+
+        // Reseta cronômetro, textos e peças capturadas
+        segundosDecorridos = 0;
+        lblCronometro.setText("Tempo: 00:00");
+        lblUltimoMovimento.setText("Desafio: " + nomeDesafio);
+        atualizarVisualTurno(true);
+
+        qtdCapturadasBrancas = 0;
+        qtdCapturadasPretas = 0;
+        for (int i = 0; i < 16; i++) {
+            slotsBrancas[i].setText("");
+            slotsPretas[i].setText("");
+        }
+
+        // Carrega as peças do desafio e inicia o relógio
+        tabuleiro.carregarTabuleiroPersonalizado(matrizDesafio, true);
+        cronometro.start();
+    }
     
-    // Reseta cronômetro, textos e peças capturadas
-    segundosDecorridos = 0;
-    lblCronometro.setText("Tempo: 00:00");
-    lblUltimoMovimento.setText("Desafio: " + nomeDesafio);
-    atualizarVisualTurno(true);
+    public void aplicarConfiguracoes(String apelido1, String apelido2, String tema) {
+        this.nomeBrancas = apelido1;
+        this.nomePretas = apelido2;
+        tabuleiro.aplicarTemaCores(tema);
+
+        // Atualiza os textos da tela de jogo imediatamente
+        lblStatusNomeDoJogador1.setText(nomeBrancas); // Caso você tenha labels com os nomes no topo
+        lblStatusNomeDoJogador2.setText(nomePretas);
+        atualizarVisualTurno(true);
+    }
     
-    qtdCapturadasBrancas = 0;
-    qtdCapturadasPretas = 0;
-    for (int i = 0; i < 16; i++) {
-        slotsBrancas[i].setText("");
-        slotsPretas[i].setText("");
+    // 1. Avisa quando o Rei está em perigo
+    public void avisarXeque() {
+        lblUltimoMovimento.setText(lblUltimoMovimento.getText() + " XEQUE!");
+        lblUltimoMovimento.setForeground(new java.awt.Color(231, 76, 60)); // Destaca em vermelho
     }
 
-    // Carrega as peças do desafio e inicia o relógio
-    tabuleiro.carregarTabuleiroPersonalizado(matrizDesafio, true);
-    cronometro.start();
-}
+    // 2. Encerra a partida com um vencedor (Xeque-Mate)
+    public void encerrarPartida(String motivo, boolean brancasVenceram) {
+        cronometro.stop(); // Para o relógio da partida
+        segundosDecorridos = 0; // Zera para o menu não achar que há jogo pausado
 
+        String vencedor = brancasVenceram ? nomeBrancas : nomePretas;
+        lblVezJogador.setText("Vencedor: " + vencedor);
 
+        int opcao = javax.swing.JOptionPane.showOptionDialog(
+            this,
+            motivo + "\nParabéns, " + vencedor + " venceu a partida!",
+            "Fim de Jogo",
+            javax.swing.JOptionPane.YES_NO_OPTION,
+            javax.swing.JOptionPane.INFORMATION_MESSAGE,
+            null,
+            new Object[]{"Jogar Novamente", "Voltar ao Menu"},
+            "Jogar Novamente"
+        );
+
+        if (opcao == 0) {
+            iniciarNovoJogo();
+        } else {
+            janela.mostrarTela(telaOrigem);
+        }
+    }
+
+    // 3. Encerra a partida em Empate
+    public void encerrarPartidaEmpate(String motivo) {
+        cronometro.stop();
+        segundosDecorridos = 0;
+        lblVezJogador.setText("Empate!");
+
+        javax.swing.JOptionPane.showMessageDialog(this, motivo, "Fim de Jogo", javax.swing.JOptionPane.INFORMATION_MESSAGE);
+        janela.mostrarTela(telaOrigem);
+    }
+
+    
+    
 
     /**
      * This method is called from within the constructor to initialize the form.

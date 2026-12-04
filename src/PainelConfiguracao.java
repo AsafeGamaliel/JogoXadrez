@@ -16,8 +16,95 @@ public class PainelConfiguracao extends javax.swing.JPanel {
      */
     public PainelConfiguracao(JanelaPrincipal janela) {
         initComponents();
+        
+        atualizarPreviewCores();
+        
         this.janela = janela;
+        
+        limitarCaracteres(txtJogador1, 8);
+        limitarCaracteres(txtJogador2, 8);
+
+        txtJogador1.setText("Jogador 1");
+        txtJogador2.setText("Jogador 2");
+
+        
+        aplicarHoverOpacidade(btnVoltar);
     }
+    
+     private void aplicarHoverOpacidade(javax.swing.JButton botao) {
+        java.awt.Color corOriginal = botao.getBackground();
+
+        java.awt.Color corTransparente = new java.awt.Color(
+            corOriginal.getRed(),
+            corOriginal.getGreen(),
+            corOriginal.getBlue(),
+            170 
+        );
+
+        botao.setContentAreaFilled(false);
+        botao.setOpaque(false);
+        botao.setFocusPainted(false);
+        botao.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+        botao.setUI(new javax.swing.plaf.basic.BasicButtonUI() {
+            @Override
+            public void paint(java.awt.Graphics g, javax.swing.JComponent c) {
+                g.setColor(botao.getBackground());
+                g.fillRect(0, 0, c.getWidth(), c.getHeight());
+                super.paint(g, c);
+            }
+        });
+
+        botao.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                botao.setBackground(corTransparente); // Diminui a opacidade
+                botao.repaint();
+            }
+
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                botao.setBackground(corOriginal); // Volta para 100% opaco
+                botao.repaint();
+            }
+        });
+    }
+     
+     // Método auxiliar que trava o campo de texto em um limite máximo de caracteres
+    private void limitarCaracteres(javax.swing.JTextField campo, int limite) {
+        campo.setDocument(new javax.swing.text.PlainDocument() {
+            @Override
+            public void insertString(int offs, String str, javax.swing.text.AttributeSet a) 
+                throws javax.swing.text.BadLocationException {
+                if (str == null) return;
+                // Só permite inserir se o tamanho atual + o novo texto não passar de 8
+                if ((getLength() + str.length()) <= limite) {
+                    super.insertString(offs, str, a);
+                }
+            }
+        });
+    }
+    
+    private void atualizarPreviewCores() {
+        String tema = cmbTemaTabuleiro.getSelectedItem().toString();
+
+        // Garante que os dois painéis pintem o fundo sólido
+        lblCorClara.setOpaque(true);
+        lblCorEscura.setOpaque(true);
+
+        if (tema.contains("Esverdeado")) {
+            lblCorClara.setBackground(new java.awt.Color(238, 238, 210));
+            lblCorEscura.setBackground(new java.awt.Color(118, 150, 86));
+        } else if (tema.contains("Azulado")) {
+            lblCorClara.setBackground(new java.awt.Color(222, 227, 230));
+            lblCorEscura.setBackground(new java.awt.Color(140, 162, 173));
+        } else { // Clássico (Marrom)
+            lblCorClara.setBackground(new java.awt.Color(240, 217, 181));
+            lblCorEscura.setBackground(new java.awt.Color(181, 136, 99));
+        }
+    }
+
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -28,29 +115,100 @@ public class PainelConfiguracao extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        painelTopo = new javax.swing.JPanel();
+        lblTituloRegras = new javax.swing.JLabel();
         btnVoltar = new javax.swing.JButton();
+        lblAjustaTituloDeRegras = new javax.swing.JLabel();
+        painelCentro = new javax.swing.JPanel();
+        painelFormulario = new javax.swing.JPanel();
+        lblRotuloApelidoJogador1 = new javax.swing.JLabel();
+        txtJogador1 = new javax.swing.JTextField();
+        lblRotuloApelidoJogador2 = new javax.swing.JLabel();
+        txtJogador2 = new javax.swing.JTextField();
+        lblRotuloTema = new javax.swing.JLabel();
+        cmbTemaTabuleiro = new javax.swing.JComboBox<>();
+        painelPreviaCores = new javax.swing.JPanel();
+        lblCorClara = new javax.swing.JLabel();
+        lblCorEscura = new javax.swing.JLabel();
+        btnSalvar = new javax.swing.JButton();
 
+        setBackground(new java.awt.Color(35, 39, 46));
         setPreferredSize(new java.awt.Dimension(800, 600));
+        setLayout(new java.awt.BorderLayout());
 
+        painelTopo.setBackground(new java.awt.Color(120, 200, 255));
+        painelTopo.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        painelTopo.setLayout(new java.awt.BorderLayout());
+
+        lblTituloRegras.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTituloRegras.setForeground(new java.awt.Color(255, 255, 255));
+        lblTituloRegras.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloRegras.setText("CONFIGURAÇÕES");
+        painelTopo.add(lblTituloRegras, java.awt.BorderLayout.CENTER);
+
+        btnVoltar.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btnVoltar.setForeground(new java.awt.Color(255, 255, 255));
         btnVoltar.setText("VOLTAR");
+        btnVoltar.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
         btnVoltar.addActionListener(this::btnVoltarActionPerformed);
+        painelTopo.add(btnVoltar, java.awt.BorderLayout.WEST);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnVoltar)
-                .addContainerGap(716, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnVoltar)
-                .addContainerGap(567, Short.MAX_VALUE))
-        );
+        lblAjustaTituloDeRegras.setPreferredSize(new java.awt.Dimension(117, 16));
+        painelTopo.add(lblAjustaTituloDeRegras, java.awt.BorderLayout.EAST);
+
+        add(painelTopo, java.awt.BorderLayout.NORTH);
+
+        painelCentro.setBackground(new java.awt.Color(248, 249, 250));
+        painelCentro.setBorder(javax.swing.BorderFactory.createEmptyBorder(30, 40, 30, 40));
+        painelCentro.setLayout(new java.awt.GridBagLayout());
+
+        painelFormulario.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        painelFormulario.setLayout(new java.awt.GridLayout(0, 1, 0, 12));
+
+        lblRotuloApelidoJogador1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblRotuloApelidoJogador1.setForeground(new java.awt.Color(255, 255, 255));
+        lblRotuloApelidoJogador1.setText("Apelido Jogador 1 (Brancas - Máx. 8 letras):");
+        painelFormulario.add(lblRotuloApelidoJogador1);
+
+        txtJogador1.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtJogador1.setText("jTextField1");
+        txtJogador1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)), javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8)));
+        painelFormulario.add(txtJogador1);
+
+        lblRotuloApelidoJogador2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblRotuloApelidoJogador2.setForeground(new java.awt.Color(255, 255, 255));
+        lblRotuloApelidoJogador2.setText("Apelido Jogador 2(Pretas - Máx. 8 letras):");
+        painelFormulario.add(lblRotuloApelidoJogador2);
+
+        txtJogador2.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        txtJogador2.setText("jTextField1");
+        txtJogador2.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)), javax.swing.BorderFactory.createEmptyBorder(8, 8, 8, 8)));
+        painelFormulario.add(txtJogador2);
+
+        lblRotuloTema.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblRotuloTema.setForeground(new java.awt.Color(255, 255, 255));
+        lblRotuloTema.setText("Tema de Cor do Tabuleiro:");
+        painelFormulario.add(lblRotuloTema);
+
+        cmbTemaTabuleiro.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
+        cmbTemaTabuleiro.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Clássico (Marrom)", "Torneio (Esverdeado)", "Gelo (Azulado)" }));
+        cmbTemaTabuleiro.addActionListener(this::cmbTemaTabuleiroActionPerformed);
+        painelFormulario.add(cmbTemaTabuleiro);
+
+        painelPreviaCores.setPreferredSize(new java.awt.Dimension(120, 40));
+        painelPreviaCores.setLayout(new java.awt.GridLayout(0, 2));
+        painelPreviaCores.add(lblCorClara);
+        painelPreviaCores.add(lblCorEscura);
+
+        painelFormulario.add(painelPreviaCores);
+
+        btnSalvar.setText("SALVAR CONFIGURAÇÕES");
+        btnSalvar.addActionListener(this::btnSalvarActionPerformed);
+        painelFormulario.add(btnSalvar);
+
+        painelCentro.add(painelFormulario, new java.awt.GridBagConstraints());
+
+        add(painelCentro, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
@@ -58,8 +216,49 @@ public class PainelConfiguracao extends javax.swing.JPanel {
         janela.mostrarTela("menu");
     }//GEN-LAST:event_btnVoltarActionPerformed
 
+    private void btnSalvarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalvarActionPerformed
+        // TODO add your handling code here:
+        String apelido1 = txtJogador1.getText().trim();
+        String apelido2 = txtJogador2.getText().trim();
+        String temaEscolhido = cmbTemaTabuleiro.getSelectedItem().toString();
+
+        // Se o usuário apagar tudo e deixar em branco, assume o padrão
+        if (apelido1.isEmpty()) apelido1 = "Brancas";
+        if (apelido2.isEmpty()) apelido2 = "Pretas";
+
+        // Envia os novos nomes e o tema para o PainelTabuleiro
+        janela.getPainelTabuleiro().aplicarConfiguracoes(apelido1, apelido2, temaEscolhido);
+
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Configurações salvas com sucesso!",
+            "Salvo",
+            javax.swing.JOptionPane.INFORMATION_MESSAGE
+        );
+    }//GEN-LAST:event_btnSalvarActionPerformed
+
+    private void cmbTemaTabuleiroActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbTemaTabuleiroActionPerformed
+        // TODO add your handling code here:
+        atualizarPreviewCores();
+    }//GEN-LAST:event_cmbTemaTabuleiroActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnSalvar;
     private javax.swing.JButton btnVoltar;
+    private javax.swing.JComboBox<String> cmbTemaTabuleiro;
+    private javax.swing.JLabel lblAjustaTituloDeRegras;
+    private javax.swing.JLabel lblCorClara;
+    private javax.swing.JLabel lblCorEscura;
+    private javax.swing.JLabel lblRotuloApelidoJogador1;
+    private javax.swing.JLabel lblRotuloApelidoJogador2;
+    private javax.swing.JLabel lblRotuloTema;
+    private javax.swing.JLabel lblTituloRegras;
+    private javax.swing.JPanel painelCentro;
+    private javax.swing.JPanel painelFormulario;
+    private javax.swing.JPanel painelPreviaCores;
+    private javax.swing.JPanel painelTopo;
+    private javax.swing.JTextField txtJogador1;
+    private javax.swing.JTextField txtJogador2;
     // End of variables declaration//GEN-END:variables
 }
