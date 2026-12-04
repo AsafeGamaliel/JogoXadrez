@@ -1,3 +1,5 @@
+
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
@@ -19,6 +21,9 @@ public class PainelTabuleiro extends javax.swing.JPanel {
     private javax.swing.JLabel[] slotsPretas = new javax.swing.JLabel[16];
     private int qtdCapturadasBrancas = 0;
     private int qtdCapturadasPretas = 0;
+    
+    private String telaOrigem = "menu";
+    private String[][] desafioAtual = null;
 
     /**
      * Creates new form PainelTabuleiro
@@ -32,7 +37,56 @@ public class PainelTabuleiro extends javax.swing.JPanel {
         
         configurarCronometro();
         criarSlotsCapturadas();
+        
+        lblVezJogador.setFont(new java.awt.Font("Segoe UI Symbol", java.awt.Font.BOLD, 20));
+        lblUltimoMovimento.setFont(new java.awt.Font("Segoe UI Symbol", java.awt.Font.BOLD, 20));
+        lblStatusCorBranca.setFont(new java.awt.Font("Segoe UI Symbol", java.awt.Font.BOLD, 20));
+        lblStatusCorPreta.setFont(new java.awt.Font("Segoe UI Symbol", java.awt.Font.BOLD, 20));
+        
+        aplicarHoverOpacidade(btnVoltar);
+        aplicarHoverOpacidade(btnReiniciar);
+
     }
+    
+    private void aplicarHoverOpacidade(javax.swing.JButton botao) {
+        java.awt.Color corOriginal = botao.getBackground();
+
+        java.awt.Color corTransparente = new java.awt.Color(
+            corOriginal.getRed(),
+            corOriginal.getGreen(),
+            corOriginal.getBlue(),
+            170 
+        );
+
+        botao.setContentAreaFilled(false);
+        botao.setOpaque(false);
+        botao.setFocusPainted(false);
+        botao.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+        botao.setUI(new javax.swing.plaf.basic.BasicButtonUI() {
+            @Override
+            public void paint(java.awt.Graphics g, javax.swing.JComponent c) {
+                g.setColor(botao.getBackground());
+                g.fillRect(0, 0, c.getWidth(), c.getHeight());
+                super.paint(g, c);
+            }
+        });
+        
+        botao.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                botao.setBackground(corTransparente);
+                botao.repaint();
+            }
+
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                botao.setBackground(corOriginal);
+                botao.repaint();
+            }
+        });
+    }
+
     
     private void configurarCronometro() {
 //        Dispara a cada 1000 milissegundos (1 segundo)
@@ -48,8 +102,8 @@ public class PainelTabuleiro extends javax.swing.JPanel {
     
 //    Método chamado automaticamente pelo TabuleiroPanel toda vez que uma peça se move
     public void atualizarStatusJogo(String textoMovimento, boolean vezDasBrancas, String pecaCapturada) {
-        lblUltimoMovimento.setText("Último: " + textoMovimento);
-        lblVezJogador.setText(vezDasBrancas ? "Vez: Brancas \u2659" : "Vez: Pretas \u265F");
+        lblUltimoMovimento.setText("ÚLTIMO MOVIMENTO: " + textoMovimento);
+        atualizarVisualTurno(vezDasBrancas);
         
         // Se capturou alguma peça, adiciona no painel lateral correspondente
         if(!pecaCapturada.isEmpty()) {
@@ -63,17 +117,41 @@ public class PainelTabuleiro extends javax.swing.JPanel {
         }
     }
     
+//    muda a cor do label de vez do jogador
+    private void atualizarVisualTurno(boolean vezDasBrancas) {
+    lblVezJogador.setOpaque(true);
+
+    if (vezDasBrancas) {
+        lblVezJogador.setText("VEZ: BRANCAS \u2659");
+        lblVezJogador.setBackground(java.awt.Color.WHITE);
+        lblVezJogador.setForeground(new java.awt.Color(70,160,240));
+        painelInfo.setBackground(java.awt.Color.WHITE);
+    } else {
+        lblVezJogador.setText("VEZ: PRETAS \u265F");
+        lblVezJogador.setBackground(java.awt.Color.BLACK);
+        lblVezJogador.setForeground(new java.awt.Color(70,160,240)); 
+        painelInfo.setBackground(java.awt.Color.BLACK);
+    }
+}
+    
 //    Verifica se já existe um jogo iniciado (tempo maior que 0)
     public boolean temJogoEmAndamento() {
-        return segundosDecorridos > 0;
+        return segundosDecorridos > 0 && telaOrigem.equals("menu");
     }
     
 //    Começa tudo do zero (Novo Jogo)
     public void iniciarNovoJogo() {
+        this.telaOrigem = "menu";
+        this.desafioAtual = null;
+        
+        atualizarVisualTurno(true);
+
         segundosDecorridos = 0;
+        lblStatusCorBranca.setText("BRANCAS \u2659");
         lblCronometro.setText("Tempo: 00:00");
-        lblUltimoMovimento.setText("Último: Nenhum");
-        lblVezJogador.setText("Vez: Brancas \u2659");
+        lblStatusCorPreta.setText("PRETAS \u265F");
+        lblUltimoMovimento.setText("ÚLTIMO MOVIMENTO: NENHUM");
+        lblVezJogador.setText("VEZ: BRANCAS \u2659");
         qtdCapturadasBrancas = 0;
         qtdCapturadasPretas = 0;
         
@@ -92,23 +170,44 @@ public class PainelTabuleiro extends javax.swing.JPanel {
     }
     
     private void criarSlotsCapturadas() {
-        java.awt.Font fontePeca = new java.awt.Font("Segoe UI Symbol", java.awt.Font.PLAIN, 26);
-        javax.swing.border.Border bordaSlot = javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200,200, 200));
+        java.awt.Font fontePeca = new java.awt.Font("Segoe UI Symbol", java.awt.Font.PLAIN, 55);
+//        javax.swing.border.Border bordaSlot = javax.swing.BorderFactory.createLineBorder(new java.awt.Color(200,200, 200));
         
         for(int i = 0; i < 16; i++) {
             //Slot para peças capturadas pelas Brancas
             slotsBrancas[i] = new javax.swing.JLabel("", javax.swing.SwingConstants.CENTER);
             slotsBrancas[i].setFont(fontePeca);
-            slotsBrancas[i].setBorder(bordaSlot);
             painelGradeCapturadasBrancas.add(slotsBrancas[i]);
             
             //Slot para peças capturadas pelas Pretas
             slotsPretas[i] = new javax.swing.JLabel("", javax.swing.SwingConstants.CENTER);
             slotsPretas[i].setFont(fontePeca);
-            slotsPretas[i].setBorder(bordaSlot);
             painelGradeCapturadasPretas.add(slotsPretas[i]);
         }
     }
+    
+public void iniciarDesafio(String[][] matrizDesafio, String nomeDesafio) {
+    this.telaOrigem = "desafios"; // Avisa que o botão Voltar deve retornar para Desafios
+    this.desafioAtual = matrizDesafio;
+    
+    // Reseta cronômetro, textos e peças capturadas
+    segundosDecorridos = 0;
+    lblCronometro.setText("Tempo: 00:00");
+    lblUltimoMovimento.setText("Desafio: " + nomeDesafio);
+    atualizarVisualTurno(true);
+    
+    qtdCapturadasBrancas = 0;
+    qtdCapturadasPretas = 0;
+    for (int i = 0; i < 16; i++) {
+        slotsBrancas[i].setText("");
+        slotsPretas[i].setText("");
+    }
+
+    // Carrega as peças do desafio e inicia o relógio
+    tabuleiro.carregarTabuleiroPersonalizado(matrizDesafio, true);
+    cronometro.start();
+}
+
 
 
     /**
@@ -129,16 +228,15 @@ public class PainelTabuleiro extends javax.swing.JPanel {
         lblStatusCorPreta = new javax.swing.JLabel();
         lblStatusNomeDoJogador2 = new javax.swing.JLabel();
         painelEsquerda = new javax.swing.JPanel();
-        lblCapturadasBrancas = new javax.swing.JLabel();
         painelGradeCapturadasPretas = new javax.swing.JPanel();
         painelDireita = new javax.swing.JPanel();
-        lblCapturadasPretas = new javax.swing.JLabel();
         painelGradeCapturadasBrancas = new javax.swing.JPanel();
         painelCentral = new javax.swing.JPanel();
         painelInfo = new javax.swing.JPanel();
         btnVoltar = new javax.swing.JButton();
         lblUltimoMovimento = new javax.swing.JLabel();
         lblVezJogador = new javax.swing.JLabel();
+        btnReiniciar = new javax.swing.JButton();
 
         setBackground(new java.awt.Color(255, 255, 255));
         setOpaque(true);
@@ -153,7 +251,7 @@ public class PainelTabuleiro extends javax.swing.JPanel {
         painelStatusJogador1.setLayout(new java.awt.GridLayout(1, 0));
 
         lblStatusCorBranca.setBackground(new java.awt.Color(255, 255, 255));
-        lblStatusCorBranca.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblStatusCorBranca.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         lblStatusCorBranca.setForeground(new java.awt.Color(120, 200, 255));
         lblStatusCorBranca.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblStatusCorBranca.setText("BRANCAS");
@@ -162,7 +260,7 @@ public class PainelTabuleiro extends javax.swing.JPanel {
         painelStatusJogador1.add(lblStatusCorBranca);
 
         lblStatusNomeDoJogador1.setBackground(new java.awt.Color(70, 160, 240));
-        lblStatusNomeDoJogador1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblStatusNomeDoJogador1.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         lblStatusNomeDoJogador1.setForeground(new java.awt.Color(255, 255, 255));
         lblStatusNomeDoJogador1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblStatusNomeDoJogador1.setText("JOGADOR 1");
@@ -183,7 +281,7 @@ public class PainelTabuleiro extends javax.swing.JPanel {
         painelStatusJogador2.setLayout(new java.awt.GridLayout(1, 0));
 
         lblStatusCorPreta.setBackground(new java.awt.Color(0, 0, 0));
-        lblStatusCorPreta.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblStatusCorPreta.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         lblStatusCorPreta.setForeground(new java.awt.Color(120, 200, 255));
         lblStatusCorPreta.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblStatusCorPreta.setText("PRETAS");
@@ -192,7 +290,7 @@ public class PainelTabuleiro extends javax.swing.JPanel {
         painelStatusJogador2.add(lblStatusCorPreta);
 
         lblStatusNomeDoJogador2.setBackground(new java.awt.Color(70, 160, 240));
-        lblStatusNomeDoJogador2.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        lblStatusNomeDoJogador2.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         lblStatusNomeDoJogador2.setForeground(new java.awt.Color(255, 255, 255));
         lblStatusNomeDoJogador2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblStatusNomeDoJogador2.setText("JOGADOR 2");
@@ -204,38 +302,32 @@ public class PainelTabuleiro extends javax.swing.JPanel {
 
         add(painelStatusJogadores, java.awt.BorderLayout.PAGE_START);
 
-        painelEsquerda.setPreferredSize(new java.awt.Dimension(110, 0));
+        painelEsquerda.setPreferredSize(new java.awt.Dimension(150, 0));
         painelEsquerda.setLayout(new java.awt.BorderLayout());
 
-        lblCapturadasBrancas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblCapturadasBrancas.setText("CAPTURADAS");
-        lblCapturadasBrancas.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 1, 10, 1));
-        painelEsquerda.add(lblCapturadasBrancas, java.awt.BorderLayout.NORTH);
-
+        painelGradeCapturadasPretas.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
         painelGradeCapturadasPretas.setLayout(new java.awt.GridLayout(8, 2, 4, 4));
         painelEsquerda.add(painelGradeCapturadasPretas, java.awt.BorderLayout.CENTER);
 
         add(painelEsquerda, java.awt.BorderLayout.LINE_START);
 
-        painelDireita.setPreferredSize(new java.awt.Dimension(110, 0));
+        painelDireita.setPreferredSize(new java.awt.Dimension(150, 0));
         painelDireita.setLayout(new java.awt.BorderLayout());
 
-        lblCapturadasPretas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblCapturadasPretas.setText("CAPTURADAS");
-        lblCapturadasPretas.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 1, 10, 1));
-        painelDireita.add(lblCapturadasPretas, java.awt.BorderLayout.NORTH);
-
+        painelGradeCapturadasBrancas.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 10));
         painelGradeCapturadasBrancas.setLayout(new java.awt.GridLayout(8, 2, 4, 4));
         painelDireita.add(painelGradeCapturadasBrancas, java.awt.BorderLayout.CENTER);
 
         add(painelDireita, java.awt.BorderLayout.LINE_END);
 
+        painelCentral.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         painelCentral.setLayout(new java.awt.GridBagLayout());
         add(painelCentral, java.awt.BorderLayout.CENTER);
 
+        painelInfo.setBackground(new java.awt.Color(255, 255, 255));
         painelInfo.setLayout(new java.awt.BorderLayout());
 
-        btnVoltar.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        btnVoltar.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
         btnVoltar.setText("VOLTAR");
         btnVoltar.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
         btnVoltar.setMargin(new java.awt.Insets(8, 20, 8, 20));
@@ -243,32 +335,75 @@ public class PainelTabuleiro extends javax.swing.JPanel {
         btnVoltar.addActionListener(this::btnVoltarActionPerformed);
         painelInfo.add(btnVoltar, java.awt.BorderLayout.WEST);
 
-        lblUltimoMovimento.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
+        lblUltimoMovimento.setBackground(new java.awt.Color(70, 160, 240));
+        lblUltimoMovimento.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblUltimoMovimento.setForeground(new java.awt.Color(255, 255, 255));
         lblUltimoMovimento.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        lblUltimoMovimento.setText("Última jogadas surgem aqui...");
+        lblUltimoMovimento.setText("ÚLTIMO MOVIMENTO: NENHUM");
         lblUltimoMovimento.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
-        painelInfo.add(lblUltimoMovimento, java.awt.BorderLayout.CENTER);
+        lblUltimoMovimento.setOpaque(true);
+        painelInfo.add(lblUltimoMovimento, java.awt.BorderLayout.PAGE_START);
 
-        lblVezJogador.setFont(new java.awt.Font("Segoe UI", 1, 16)); // NOI18N
-        lblVezJogador.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        lblVezJogador.setText("Vez das Brancas");
+        lblVezJogador.setBackground(new java.awt.Color(255, 255, 255));
+        lblVezJogador.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblVezJogador.setForeground(new java.awt.Color(120, 200, 255));
+        lblVezJogador.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblVezJogador.setText("VEZ: BRANCAS ");
         lblVezJogador.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 30, 10, 30));
-        painelInfo.add(lblVezJogador, java.awt.BorderLayout.EAST);
+        lblVezJogador.setOpaque(true);
+        painelInfo.add(lblVezJogador, java.awt.BorderLayout.CENTER);
+
+        btnReiniciar.setBackground(new java.awt.Color(255, 102, 102));
+        btnReiniciar.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btnReiniciar.setForeground(new java.awt.Color(255, 255, 255));
+        btnReiniciar.setText("REINICIAR");
+        btnReiniciar.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        btnReiniciar.setPreferredSize(new java.awt.Dimension(150, 42));
+        btnReiniciar.addActionListener(this::btnReiniciarActionPerformed);
+        painelInfo.add(btnReiniciar, java.awt.BorderLayout.EAST);
 
         add(painelInfo, java.awt.BorderLayout.PAGE_END);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
         // TODO add your handling code here:
-        cronometro.stop();
-        janela.mostrarTela("menu");
+        int resposta = javax.swing.JOptionPane.showConfirmDialog(
+            this,
+            "Deseja sair da partida e voltar ao Menu Principal?\n(Seu progresso ficará pausado para continuar depois)",
+            "Voltar ao Menu",
+            javax.swing.JOptionPane.YES_NO_OPTION,
+            javax.swing.JOptionPane.QUESTION_MESSAGE
+        );
+        
+        if(resposta == javax.swing.JOptionPane.YES_OPTION) {
+            cronometro.stop();
+            janela.mostrarTela(telaOrigem);
+        }
     }//GEN-LAST:event_btnVoltarActionPerformed
+
+    private void btnReiniciarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReiniciarActionPerformed
+        // TODO add your handling code here:
+        int resposta = javax.swing.JOptionPane.showConfirmDialog(
+            this,
+            "Tem certeza que deseja reiniciar a partida atual?\nTodo o progresso será perdido.",
+            "Reiniciar Partida",
+            javax.swing.JOptionPane.YES_NO_OPTION,
+            javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+
+        if (resposta == javax.swing.JOptionPane.YES_OPTION) {
+            if(desafioAtual != null) {
+                iniciarDesafio(desafioAtual, "Reiniciado");
+            } else {
+                iniciarNovoJogo();
+            }
+        }
+    }//GEN-LAST:event_btnReiniciarActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnReiniciar;
     private javax.swing.JButton btnVoltar;
-    private javax.swing.JLabel lblCapturadasBrancas;
-    private javax.swing.JLabel lblCapturadasPretas;
     private javax.swing.JLabel lblCronometro;
     private javax.swing.JLabel lblStatusCorBranca;
     private javax.swing.JLabel lblStatusCorPreta;

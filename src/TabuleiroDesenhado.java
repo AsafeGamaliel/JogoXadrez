@@ -242,4 +242,22 @@ public class TabuleiroDesenhado extends JPanel {
         repaint(); // Redesenha o tabuleiro zerado
     }
     
+    // Carrega qualquer configuração de tabuleiro (usado nos Desafios)
+    public void carregarTabuleiroPersonalizado(String[][] matrizDesafio, boolean comecamBrancas) {
+        // Faz uma cópia limpa da matriz para não alterar o modelo original se reiniciar
+        for (int i = 0; i < 8; i++) {
+            for (int j = 0; j < 8; j++) {
+                this.pecas[i][j] = matrizDesafio[i][j];
+            }
+        }
+
+        this.vezDasBrancas = comecamBrancas;
+        this.linhaSelecionada = -1;
+        this.colunaSelecionada = -1;
+        this.arrastando = false;
+
+        repaint(); // Desenha o desafio na tela
+    }
+
+    
 }

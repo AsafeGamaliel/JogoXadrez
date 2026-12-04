@@ -23,17 +23,21 @@ public class PainelMenu extends javax.swing.JPanel {
         initComponents();
         this.janela = janela;
         
-        java.awt.Color azulNormalBTNJogar = new java.awt.Color(255,255,255);
+        java.awt.Color corBTNJogar = new java.awt.Color(255,255,255);
         java.awt.Color azulNormal = new java.awt.Color(120, 200, 255);
         java.awt.Color azulDestaque = new java.awt.Color(70, 160, 240);
         
         btnJogar.setForeground(azulDestaque);
-        aplicarEfeitoHouver(btnJogar, azulNormalBTNJogar, azulDestaque);
+        aplicarEfeitoHouver(btnJogar, corBTNJogar, azulDestaque);
        
         aplicarEfeitoHouver(btnDesafios, azulNormal, azulDestaque);
         aplicarEfeitoHouver(btnRanking, azulNormal, azulDestaque);
         aplicarEfeitoHouver(btnRegras, azulNormal, azulDestaque);
         aplicarEfeitoHouver(btnConfiguracao, azulNormal, azulDestaque);
+        
+        java.awt.Color vermelhoNormal = new java.awt.Color(231, 76, 60);
+        java.awt.Color vermelhorDestaque = new java.awt.Color(192, 57, 43);
+        aplicarEfeitoHouver(btnSair, vermelhoNormal, vermelhorDestaque);
     }
     
     private void aplicarEfeitoHouver(javax.swing.JButton botao, java.awt.Color corNormal, java.awt.Color corHover) {
@@ -88,7 +92,7 @@ public class PainelMenu extends javax.swing.JPanel {
         pnlBotoesMenu.setLayout(new java.awt.GridLayout(0, 1, 15, 15));
 
         btnJogar.setBackground(new java.awt.Color(255, 255, 255));
-        btnJogar.setFont(new java.awt.Font("Segoe UI", 1, 26)); // NOI18N
+        btnJogar.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         btnJogar.setForeground(new java.awt.Color(120, 200, 255));
         btnJogar.setText("JOGAR");
         btnJogar.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 255, 255), 1, true));
@@ -143,7 +147,14 @@ public class PainelMenu extends javax.swing.JPanel {
         btnConfiguracao.addActionListener(this::btnConfiguracaoActionPerformed);
         pnlBotoesMenu.add(btnConfiguracao);
 
+        btnSair.setBackground(new java.awt.Color(255, 51, 51));
+        btnSair.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        btnSair.setForeground(new java.awt.Color(255, 255, 255));
         btnSair.setText("SAIR");
+        btnSair.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 25, 10, 25));
+        btnSair.setContentAreaFilled(false);
+        btnSair.setFocusPainted(false);
+        btnSair.setOpaque(true);
         btnSair.addActionListener(this::btnSairActionPerformed);
         pnlBotoesMenu.add(btnSair);
 

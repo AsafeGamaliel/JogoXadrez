@@ -81,7 +81,7 @@ public class JanelaPrincipal extends javax.swing.JFrame {
         painelConteudo = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(950, 800));
+        setPreferredSize(new java.awt.Dimension(950, 830));
 
         painelConteudo.setPreferredSize(new java.awt.Dimension(950, 713));
         painelConteudo.setLayout(new java.awt.CardLayout());

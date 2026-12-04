@@ -17,6 +17,50 @@ public class PainelRanking extends javax.swing.JPanel {
     public PainelRanking(JanelaPrincipal janela) {
         initComponents();
         this.janela = janela;
+        
+        lblPecasBrancas.setText("\u2654\u2655\u2656\u2657\u2658\u2659");
+        lblPecasPretas.setText("\u265A\u265B\u265C\u265D\u265E\u265F");
+        
+        aplicarHoverOpacidade(btnVoltar);
+    }
+    
+    private void aplicarHoverOpacidade(javax.swing.JButton botao) {
+        java.awt.Color corOriginal = botao.getBackground();
+
+        java.awt.Color corTransparente = new java.awt.Color(
+            corOriginal.getRed(),
+            corOriginal.getGreen(),
+            corOriginal.getBlue(),
+            170 
+        );
+
+        botao.setContentAreaFilled(false);
+        botao.setOpaque(false);
+        botao.setFocusPainted(false);
+        botao.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+        botao.setUI(new javax.swing.plaf.basic.BasicButtonUI() {
+            @Override
+            public void paint(java.awt.Graphics g, javax.swing.JComponent c) {
+                g.setColor(botao.getBackground());
+                g.fillRect(0, 0, c.getWidth(), c.getHeight());
+                super.paint(g, c);
+            }
+        });
+
+        botao.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                botao.setBackground(corTransparente); // Diminui a opacidade
+                botao.repaint();
+            }
+
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                botao.setBackground(corOriginal); // Volta para 100% opaco
+                botao.repaint();
+            }
+        });
     }
 
     /**
@@ -28,29 +72,179 @@ public class PainelRanking extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        painelCentral = new javax.swing.JPanel();
+        painelRankingBrancas = new javax.swing.JPanel();
+        lblTituloBrancas = new javax.swing.JLabel();
+        lblPecasBrancas = new javax.swing.JLabel();
+        lblQtdVitoriasBrancas = new javax.swing.JLabel();
+        lblQtdEmpatesBrancas = new javax.swing.JLabel();
+        lblQtdDerrotasBrancas = new javax.swing.JLabel();
+        lblQtdPontosBrancas = new javax.swing.JLabel();
+        painelRankingPretas = new javax.swing.JPanel();
+        lblTituloPretas = new javax.swing.JLabel();
+        lblPecasPretas = new javax.swing.JLabel();
+        lblQtdVitoriasPretas = new javax.swing.JLabel();
+        lblQtdEmpatesPretas = new javax.swing.JLabel();
+        lblQtdDerrotasPretas = new javax.swing.JLabel();
+        lblQtdPontosPretas = new javax.swing.JLabel();
+        painelTopo = new javax.swing.JPanel();
+        lblTituloRanking = new javax.swing.JLabel();
         btnVoltar = new javax.swing.JButton();
+        lblAjustaTituloRanking = new javax.swing.JLabel();
+        lblTotalDePartidas = new javax.swing.JLabel();
 
         setPreferredSize(new java.awt.Dimension(800, 600));
+        setLayout(new java.awt.BorderLayout());
 
+        painelCentral.setBackground(new java.awt.Color(255, 255, 255));
+        painelCentral.setBorder(javax.swing.BorderFactory.createEmptyBorder(40, 40, 40, 40));
+        painelCentral.setLayout(new java.awt.GridLayout(1, 2, 40, 0));
+
+        painelRankingBrancas.setBackground(new java.awt.Color(255, 255, 255));
+        painelRankingBrancas.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(120, 200, 255)));
+        painelRankingBrancas.setPreferredSize(new java.awt.Dimension(350, 400));
+        painelRankingBrancas.setLayout(new java.awt.GridLayout(0, 1));
+
+        lblTituloBrancas.setBackground(new java.awt.Color(255, 255, 255));
+        lblTituloBrancas.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        lblTituloBrancas.setForeground(new java.awt.Color(70, 160, 240));
+        lblTituloBrancas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloBrancas.setText("BRANCAS");
+        lblTituloBrancas.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 10, 5, 10));
+        lblTituloBrancas.setOpaque(true);
+        painelRankingBrancas.add(lblTituloBrancas);
+
+        lblPecasBrancas.setBackground(new java.awt.Color(120, 200, 255));
+        lblPecasBrancas.setFont(new java.awt.Font("Segoe UI Symbol", 1, 48)); // NOI18N
+        lblPecasBrancas.setForeground(new java.awt.Color(255, 255, 255));
+        lblPecasBrancas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblPecasBrancas.setText("peça");
+        lblPecasBrancas.setOpaque(true);
+        painelRankingBrancas.add(lblPecasBrancas);
+
+        lblQtdVitoriasBrancas.setBackground(new java.awt.Color(255, 255, 255));
+        lblQtdVitoriasBrancas.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblQtdVitoriasBrancas.setForeground(new java.awt.Color(70, 160, 240));
+        lblQtdVitoriasBrancas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblQtdVitoriasBrancas.setText("20 VITÓRIAS");
+        lblQtdVitoriasBrancas.setOpaque(true);
+        painelRankingBrancas.add(lblQtdVitoriasBrancas);
+
+        lblQtdEmpatesBrancas.setBackground(new java.awt.Color(120, 200, 255));
+        lblQtdEmpatesBrancas.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblQtdEmpatesBrancas.setForeground(new java.awt.Color(255, 255, 255));
+        lblQtdEmpatesBrancas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblQtdEmpatesBrancas.setText("5 EMPATES");
+        lblQtdEmpatesBrancas.setOpaque(true);
+        painelRankingBrancas.add(lblQtdEmpatesBrancas);
+
+        lblQtdDerrotasBrancas.setBackground(new java.awt.Color(255, 255, 255));
+        lblQtdDerrotasBrancas.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblQtdDerrotasBrancas.setForeground(new java.awt.Color(70, 160, 240));
+        lblQtdDerrotasBrancas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblQtdDerrotasBrancas.setText("8 DERROTAS");
+        lblQtdDerrotasBrancas.setOpaque(true);
+        painelRankingBrancas.add(lblQtdDerrotasBrancas);
+
+        lblQtdPontosBrancas.setBackground(new java.awt.Color(120, 200, 255));
+        lblQtdPontosBrancas.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblQtdPontosBrancas.setForeground(new java.awt.Color(255, 255, 255));
+        lblQtdPontosBrancas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblQtdPontosBrancas.setText("31 PONTOS");
+        lblQtdPontosBrancas.setOpaque(true);
+        painelRankingBrancas.add(lblQtdPontosBrancas);
+
+        painelCentral.add(painelRankingBrancas);
+
+        painelRankingPretas.setBackground(new java.awt.Color(120, 200, 255));
+        painelRankingPretas.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(120, 200, 255)));
+        painelRankingPretas.setPreferredSize(new java.awt.Dimension(350, 400));
+        painelRankingPretas.setLayout(new java.awt.GridLayout(0, 1));
+
+        lblTituloPretas.setBackground(new java.awt.Color(0, 0, 0));
+        lblTituloPretas.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        lblTituloPretas.setForeground(new java.awt.Color(70, 160, 240));
+        lblTituloPretas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloPretas.setText("PRETAS");
+        lblTituloPretas.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 10, 5, 10));
+        lblTituloPretas.setOpaque(true);
+        painelRankingPretas.add(lblTituloPretas);
+
+        lblPecasPretas.setBackground(new java.awt.Color(120, 200, 255));
+        lblPecasPretas.setFont(new java.awt.Font("Segoe UI Symbol", 1, 48)); // NOI18N
+        lblPecasPretas.setForeground(new java.awt.Color(0, 0, 0));
+        lblPecasPretas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblPecasPretas.setText("peça");
+        lblPecasPretas.setOpaque(true);
+        painelRankingPretas.add(lblPecasPretas);
+
+        lblQtdVitoriasPretas.setBackground(new java.awt.Color(0, 0, 0));
+        lblQtdVitoriasPretas.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblQtdVitoriasPretas.setForeground(new java.awt.Color(70, 160, 240));
+        lblQtdVitoriasPretas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblQtdVitoriasPretas.setText("8 VITÓRIAS");
+        lblQtdVitoriasPretas.setOpaque(true);
+        painelRankingPretas.add(lblQtdVitoriasPretas);
+
+        lblQtdEmpatesPretas.setBackground(new java.awt.Color(120, 200, 255));
+        lblQtdEmpatesPretas.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblQtdEmpatesPretas.setForeground(new java.awt.Color(255, 255, 255));
+        lblQtdEmpatesPretas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblQtdEmpatesPretas.setText("5 EMPATES");
+        lblQtdEmpatesPretas.setOpaque(true);
+        painelRankingPretas.add(lblQtdEmpatesPretas);
+
+        lblQtdDerrotasPretas.setBackground(new java.awt.Color(0, 0, 0));
+        lblQtdDerrotasPretas.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblQtdDerrotasPretas.setForeground(new java.awt.Color(70, 160, 240));
+        lblQtdDerrotasPretas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblQtdDerrotasPretas.setText("20 DERROTAS");
+        lblQtdDerrotasPretas.setOpaque(true);
+        painelRankingPretas.add(lblQtdDerrotasPretas);
+
+        lblQtdPontosPretas.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblQtdPontosPretas.setForeground(new java.awt.Color(255, 255, 255));
+        lblQtdPontosPretas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblQtdPontosPretas.setText("7 PONTOS");
+        painelRankingPretas.add(lblQtdPontosPretas);
+
+        painelCentral.add(painelRankingPretas);
+
+        add(painelCentral, java.awt.BorderLayout.CENTER);
+
+        painelTopo.setBackground(new java.awt.Color(70, 160, 240));
+        painelTopo.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        painelTopo.setLayout(new java.awt.BorderLayout());
+
+        lblTituloRanking.setBackground(new java.awt.Color(70, 160, 240));
+        lblTituloRanking.setFont(new java.awt.Font("Segoe UI", 1, 36)); // NOI18N
+        lblTituloRanking.setForeground(new java.awt.Color(255, 255, 255));
+        lblTituloRanking.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloRanking.setText("RANKING");
+        lblTituloRanking.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        lblTituloRanking.setOpaque(true);
+        painelTopo.add(lblTituloRanking, java.awt.BorderLayout.CENTER);
+
+        btnVoltar.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        btnVoltar.setForeground(new java.awt.Color(255, 255, 255));
         btnVoltar.setText("VOLTAR");
+        btnVoltar.setBorder(javax.swing.BorderFactory.createEmptyBorder(5, 20, 5, 20));
         btnVoltar.addActionListener(this::btnVoltarActionPerformed);
+        painelTopo.add(btnVoltar, java.awt.BorderLayout.WEST);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnVoltar)
-                .addContainerGap(716, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnVoltar)
-                .addContainerGap(567, Short.MAX_VALUE))
-        );
+        lblAjustaTituloRanking.setPreferredSize(new java.awt.Dimension(111, 47));
+        painelTopo.add(lblAjustaTituloRanking, java.awt.BorderLayout.LINE_END);
+
+        add(painelTopo, java.awt.BorderLayout.NORTH);
+
+        lblTotalDePartidas.setBackground(new java.awt.Color(70, 160, 240));
+        lblTotalDePartidas.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTotalDePartidas.setForeground(new java.awt.Color(255, 255, 255));
+        lblTotalDePartidas.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTotalDePartidas.setText("TOTAL DE PARTIDAS: 33");
+        lblTotalDePartidas.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 1, 20, 1));
+        lblTotalDePartidas.setOpaque(true);
+        add(lblTotalDePartidas, java.awt.BorderLayout.SOUTH);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
@@ -61,5 +255,24 @@ public class PainelRanking extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnVoltar;
+    private javax.swing.JLabel lblAjustaTituloRanking;
+    private javax.swing.JLabel lblPecasBrancas;
+    private javax.swing.JLabel lblPecasPretas;
+    private javax.swing.JLabel lblQtdDerrotasBrancas;
+    private javax.swing.JLabel lblQtdDerrotasPretas;
+    private javax.swing.JLabel lblQtdEmpatesBrancas;
+    private javax.swing.JLabel lblQtdEmpatesPretas;
+    private javax.swing.JLabel lblQtdPontosBrancas;
+    private javax.swing.JLabel lblQtdPontosPretas;
+    private javax.swing.JLabel lblQtdVitoriasBrancas;
+    private javax.swing.JLabel lblQtdVitoriasPretas;
+    private javax.swing.JLabel lblTituloBrancas;
+    private javax.swing.JLabel lblTituloPretas;
+    private javax.swing.JLabel lblTituloRanking;
+    private javax.swing.JLabel lblTotalDePartidas;
+    private javax.swing.JPanel painelCentral;
+    private javax.swing.JPanel painelRankingBrancas;
+    private javax.swing.JPanel painelRankingPretas;
+    private javax.swing.JPanel painelTopo;
     // End of variables declaration//GEN-END:variables
 }

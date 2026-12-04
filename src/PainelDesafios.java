@@ -17,6 +17,54 @@ public class PainelDesafios extends javax.swing.JPanel {
     public PainelDesafios(JanelaPrincipal janela) {
         initComponents();
         this.janela = janela;
+        
+        lblPecaNivelFacil.setText("\u2659");
+        lblPecaNivelMedio.setText("\u2656");
+        lblPecaNivelDificil.setText("\u2655");
+        
+        aplicarHoverOpacidade(btnVoltar);
+        aplicarHoverOpacidade(btnNivelFacil);
+        aplicarHoverOpacidade(btnNivelMedio);
+        aplicarHoverOpacidade(btnNivelDificil);
+    }
+    
+    private void aplicarHoverOpacidade(javax.swing.JButton botao) {
+        java.awt.Color corOriginal = botao.getBackground();
+
+        java.awt.Color corTransparente = new java.awt.Color(
+            corOriginal.getRed(),
+            corOriginal.getGreen(),
+            corOriginal.getBlue(),
+            170 
+        );
+
+        botao.setContentAreaFilled(false);
+        botao.setOpaque(false);
+        botao.setFocusPainted(false);
+        botao.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+
+        botao.setUI(new javax.swing.plaf.basic.BasicButtonUI() {
+            @Override
+            public void paint(java.awt.Graphics g, javax.swing.JComponent c) {
+                g.setColor(botao.getBackground());
+                g.fillRect(0, 0, c.getWidth(), c.getHeight());
+                super.paint(g, c);
+            }
+        });
+
+        botao.addMouseListener(new java.awt.event.MouseAdapter() {
+            @Override
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                botao.setBackground(corTransparente); // Diminui a opacidade
+                botao.repaint();
+            }
+
+            @Override
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                botao.setBackground(corOriginal); // Volta para 100% opaco
+                botao.repaint();
+            }
+        });
     }
 
     /**
@@ -28,29 +76,188 @@ public class PainelDesafios extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        painelTopo = new javax.swing.JPanel();
+        lblTituloDesafios = new javax.swing.JLabel();
         btnVoltar = new javax.swing.JButton();
+        lblAjustaTitulo = new javax.swing.JLabel();
+        painelCentral = new javax.swing.JPanel();
+        painelNivelFacil = new javax.swing.JPanel();
+        lblTituloNivelFacil = new javax.swing.JLabel();
+        lblPecaNivelFacil = new javax.swing.JLabel();
+        lblRotuloNivelFacil = new javax.swing.JLabel();
+        painelBTNNivelFacil = new javax.swing.JPanel();
+        btnNivelFacil = new javax.swing.JButton();
+        painelNivelMedio = new javax.swing.JPanel();
+        lblTituloNivelMedio = new javax.swing.JLabel();
+        lblPecaNivelMedio = new javax.swing.JLabel();
+        lblRotuloNivelMedio = new javax.swing.JLabel();
+        painelBTNNivelMedio = new javax.swing.JPanel();
+        btnNivelMedio = new javax.swing.JButton();
+        painelNivelDificil = new javax.swing.JPanel();
+        lblTituloNivelDificil = new javax.swing.JLabel();
+        lblPecaNivelDificil = new javax.swing.JLabel();
+        lblRotuloNivelDificil = new javax.swing.JLabel();
+        painelBTNNivelDificil = new javax.swing.JPanel();
+        btnNivelDificil = new javax.swing.JButton();
 
         setPreferredSize(new java.awt.Dimension(800, 600));
+        setLayout(new java.awt.BorderLayout());
 
+        painelTopo.setBackground(new java.awt.Color(70, 160, 240));
+        painelTopo.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 10, 10, 10));
+        painelTopo.setLayout(new java.awt.BorderLayout());
+
+        lblTituloDesafios.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTituloDesafios.setForeground(new java.awt.Color(255, 255, 255));
+        lblTituloDesafios.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloDesafios.setText("DESAFIOS");
+        painelTopo.add(lblTituloDesafios, java.awt.BorderLayout.CENTER);
+
+        btnVoltar.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnVoltar.setForeground(new java.awt.Color(255, 255, 255));
         btnVoltar.setText("VOLTAR");
+        btnVoltar.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
         btnVoltar.addActionListener(this::btnVoltarActionPerformed);
+        painelTopo.add(btnVoltar, java.awt.BorderLayout.WEST);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnVoltar)
-                .addContainerGap(716, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnVoltar)
-                .addContainerGap(567, Short.MAX_VALUE))
-        );
+        lblAjustaTitulo.setPreferredSize(new java.awt.Dimension(111, 0));
+        painelTopo.add(lblAjustaTitulo, java.awt.BorderLayout.LINE_END);
+
+        add(painelTopo, java.awt.BorderLayout.NORTH);
+
+        painelCentral.setBorder(javax.swing.BorderFactory.createEmptyBorder(20, 20, 20, 20));
+        painelCentral.setLayout(new java.awt.GridLayout(1, 3, 20, 0));
+
+        painelNivelFacil.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(120, 200, 255)));
+        painelNivelFacil.setLayout(new java.awt.GridLayout(0, 1));
+
+        lblTituloNivelFacil.setBackground(new java.awt.Color(120, 200, 255));
+        lblTituloNivelFacil.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTituloNivelFacil.setForeground(new java.awt.Color(255, 255, 255));
+        lblTituloNivelFacil.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloNivelFacil.setText("NÍVEL FÁCIL");
+        lblTituloNivelFacil.setOpaque(true);
+        painelNivelFacil.add(lblTituloNivelFacil);
+
+        lblPecaNivelFacil.setBackground(new java.awt.Color(255, 255, 255));
+        lblPecaNivelFacil.setFont(new java.awt.Font("Segoe UI Symbol", 1, 65)); // NOI18N
+        lblPecaNivelFacil.setForeground(new java.awt.Color(70, 160, 240));
+        lblPecaNivelFacil.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblPecaNivelFacil.setText("PEÇA");
+        lblPecaNivelFacil.setOpaque(true);
+        painelNivelFacil.add(lblPecaNivelFacil);
+
+        lblRotuloNivelFacil.setBackground(new java.awt.Color(120, 200, 255));
+        lblRotuloNivelFacil.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblRotuloNivelFacil.setForeground(new java.awt.Color(255, 255, 255));
+        lblRotuloNivelFacil.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblRotuloNivelFacil.setText("GUERRA DE PEÕES");
+        lblRotuloNivelFacil.setOpaque(true);
+        painelNivelFacil.add(lblRotuloNivelFacil);
+
+        painelBTNNivelFacil.setBorder(javax.swing.BorderFactory.createEmptyBorder(30, 30, 30, 30));
+        painelBTNNivelFacil.setForeground(new java.awt.Color(255, 255, 255));
+        painelBTNNivelFacil.setLayout(new java.awt.GridLayout());
+
+        btnNivelFacil.setBackground(new java.awt.Color(70, 160, 240));
+        btnNivelFacil.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        btnNivelFacil.setForeground(new java.awt.Color(255, 255, 255));
+        btnNivelFacil.setText("JOGAR");
+        btnNivelFacil.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        btnNivelFacil.addActionListener(this::btnNivelFacilActionPerformed);
+        painelBTNNivelFacil.add(btnNivelFacil);
+
+        painelNivelFacil.add(painelBTNNivelFacil);
+
+        painelCentral.add(painelNivelFacil);
+
+        painelNivelMedio.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(120, 200, 255)));
+        painelNivelMedio.setLayout(new java.awt.GridLayout(0, 1));
+
+        lblTituloNivelMedio.setBackground(new java.awt.Color(120, 200, 255));
+        lblTituloNivelMedio.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTituloNivelMedio.setForeground(new java.awt.Color(255, 255, 255));
+        lblTituloNivelMedio.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloNivelMedio.setText("NÍVEL MÉDIO");
+        lblTituloNivelMedio.setOpaque(true);
+        painelNivelMedio.add(lblTituloNivelMedio);
+
+        lblPecaNivelMedio.setBackground(new java.awt.Color(255, 255, 255));
+        lblPecaNivelMedio.setFont(new java.awt.Font("Segoe UI Symbol", 1, 65)); // NOI18N
+        lblPecaNivelMedio.setForeground(new java.awt.Color(70, 160, 240));
+        lblPecaNivelMedio.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblPecaNivelMedio.setText("PEÇA");
+        lblPecaNivelMedio.setOpaque(true);
+        painelNivelMedio.add(lblPecaNivelMedio);
+
+        lblRotuloNivelMedio.setBackground(new java.awt.Color(120, 200, 255));
+        lblRotuloNivelMedio.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblRotuloNivelMedio.setForeground(new java.awt.Color(255, 255, 255));
+        lblRotuloNivelMedio.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblRotuloNivelMedio.setText("GUERRA DE TORRES");
+        lblRotuloNivelMedio.setOpaque(true);
+        painelNivelMedio.add(lblRotuloNivelMedio);
+
+        painelBTNNivelMedio.setBorder(javax.swing.BorderFactory.createEmptyBorder(30, 30, 30, 30));
+        painelBTNNivelMedio.setForeground(new java.awt.Color(255, 255, 255));
+        painelBTNNivelMedio.setLayout(new java.awt.GridLayout());
+
+        btnNivelMedio.setBackground(new java.awt.Color(70, 160, 240));
+        btnNivelMedio.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        btnNivelMedio.setForeground(new java.awt.Color(255, 255, 255));
+        btnNivelMedio.setText("JOGAR");
+        btnNivelMedio.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        btnNivelMedio.addActionListener(this::btnNivelMedioActionPerformed);
+        painelBTNNivelMedio.add(btnNivelMedio);
+
+        painelNivelMedio.add(painelBTNNivelMedio);
+
+        painelCentral.add(painelNivelMedio);
+
+        painelNivelDificil.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(120, 200, 255)));
+        painelNivelDificil.setLayout(new java.awt.GridLayout(0, 1));
+
+        lblTituloNivelDificil.setBackground(new java.awt.Color(120, 200, 255));
+        lblTituloNivelDificil.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblTituloNivelDificil.setForeground(new java.awt.Color(255, 255, 255));
+        lblTituloNivelDificil.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloNivelDificil.setText("NÍVEL DIFÍCIl");
+        lblTituloNivelDificil.setOpaque(true);
+        painelNivelDificil.add(lblTituloNivelDificil);
+
+        lblPecaNivelDificil.setBackground(new java.awt.Color(255, 255, 255));
+        lblPecaNivelDificil.setFont(new java.awt.Font("Segoe UI Symbol", 1, 65)); // NOI18N
+        lblPecaNivelDificil.setForeground(new java.awt.Color(70, 160, 240));
+        lblPecaNivelDificil.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblPecaNivelDificil.setText("PEÇA");
+        lblPecaNivelDificil.setOpaque(true);
+        painelNivelDificil.add(lblPecaNivelDificil);
+
+        lblRotuloNivelDificil.setBackground(new java.awt.Color(120, 200, 255));
+        lblRotuloNivelDificil.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        lblRotuloNivelDificil.setForeground(new java.awt.Color(255, 255, 255));
+        lblRotuloNivelDificil.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblRotuloNivelDificil.setText("GUERRA DE RAINHAS");
+        lblRotuloNivelDificil.setOpaque(true);
+        painelNivelDificil.add(lblRotuloNivelDificil);
+
+        painelBTNNivelDificil.setBorder(javax.swing.BorderFactory.createEmptyBorder(30, 30, 30, 30));
+        painelBTNNivelDificil.setForeground(new java.awt.Color(255, 255, 255));
+        painelBTNNivelDificil.setLayout(new java.awt.GridLayout());
+
+        btnNivelDificil.setBackground(new java.awt.Color(70, 160, 240));
+        btnNivelDificil.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        btnNivelDificil.setForeground(new java.awt.Color(255, 255, 255));
+        btnNivelDificil.setText("JOGAR");
+        btnNivelDificil.setBorder(javax.swing.BorderFactory.createEmptyBorder(10, 20, 10, 20));
+        btnNivelDificil.addActionListener(this::btnNivelDificilActionPerformed);
+        painelBTNNivelDificil.add(btnNivelDificil);
+
+        painelNivelDificil.add(painelBTNNivelDificil);
+
+        painelCentral.add(painelNivelDificil);
+
+        add(painelCentral, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnVoltarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVoltarActionPerformed
@@ -58,8 +265,81 @@ public class PainelDesafios extends javax.swing.JPanel {
         janela.mostrarTela("menu");
     }//GEN-LAST:event_btnVoltarActionPerformed
 
+    private void btnNivelFacilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNivelFacilActionPerformed
+        // TODO add your handling code here:
+        String[][] tabuleiroFacil = {
+            {"", "", "", "", "", "", "", ""},
+            {"\u265F", "\u265F", "\u265F", "\u265F", "\u265F", "\u265F", "\u265F", "\u265F"},
+            {"", "", "", "", "", "", "", ""},
+            {"", "", "", "", "", "", "", ""},
+            {"", "", "", "", "", "", "", ""},
+            {"", "", "", "", "", "", "", ""},
+            {"\u2659", "\u2659", "\u2659", "\u2659", "\u2659", "\u2659", "\u2659", "\u2659"},
+            {"", "", "", "", "", "", "", ""}
+        };
+        
+        janela.getPainelTabuleiro().iniciarDesafio(tabuleiroFacil, "Fácil - Guerra de Peões");
+        janela.mostrarTela("tabuleiro");
+    }//GEN-LAST:event_btnNivelFacilActionPerformed
+
+    private void btnNivelMedioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNivelMedioActionPerformed
+        // TODO add your handling code here:
+         String[][] tabuleiroMedio = {
+            {"", "", "", "", "", "", "", ""},
+            {"\u265C","\u265C", "\u265C", "\u265C", "\u265C", "\u265C", "\u265C", "\u265C"},
+            {"", "", "", "", "", "", "", ""},
+            {"", "", "", "", "", "", "", ""},
+            {"", "", "", "", "", "", "", ""},
+            {"", "", "", "", "", "", "", ""},
+            {"\u2656", "\u2656", "\u2656", "\u2656", "\u2656", "\u2656", "\u2656", "\u2656"},
+            {"", "", "", "", "", "", "", ""}
+        };
+        
+        janela.getPainelTabuleiro().iniciarDesafio(tabuleiroMedio, "Médio - Guerra de Torres");
+        janela.mostrarTela("tabuleiro");
+    }//GEN-LAST:event_btnNivelMedioActionPerformed
+
+    private void btnNivelDificilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNivelDificilActionPerformed
+        // TODO add your handling code here:
+        String[][] tabuleiroDificil = {
+            {"", "", "", "", "", "", "", ""},
+            {"\u265B","\u265B", "\u265B", "\u265B", "\u265B", "\u265B", "\u265B", "\u265B"},
+            {"", "", "", "", "", "", "", ""},
+            {"", "", "", "", "", "", "", ""},
+            {"", "", "", "", "", "", "", ""},
+            {"", "", "", "", "", "", "", ""},
+            {"\u2655", "\u2655", "\u2655", "\u2655", "\u2655", "\u2655", "\u2655", "\u2655"},
+            {"", "", "", "", "", "", "", ""}
+        };
+        
+        janela.getPainelTabuleiro().iniciarDesafio(tabuleiroDificil, "Difícil - Guerra de Rainhas");
+        janela.mostrarTela("tabuleiro");
+    }//GEN-LAST:event_btnNivelDificilActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnNivelDificil;
+    private javax.swing.JButton btnNivelFacil;
+    private javax.swing.JButton btnNivelMedio;
     private javax.swing.JButton btnVoltar;
+    private javax.swing.JLabel lblAjustaTitulo;
+    private javax.swing.JLabel lblPecaNivelDificil;
+    private javax.swing.JLabel lblPecaNivelFacil;
+    private javax.swing.JLabel lblPecaNivelMedio;
+    private javax.swing.JLabel lblRotuloNivelDificil;
+    private javax.swing.JLabel lblRotuloNivelFacil;
+    private javax.swing.JLabel lblRotuloNivelMedio;
+    private javax.swing.JLabel lblTituloDesafios;
+    private javax.swing.JLabel lblTituloNivelDificil;
+    private javax.swing.JLabel lblTituloNivelFacil;
+    private javax.swing.JLabel lblTituloNivelMedio;
+    private javax.swing.JPanel painelBTNNivelDificil;
+    private javax.swing.JPanel painelBTNNivelFacil;
+    private javax.swing.JPanel painelBTNNivelMedio;
+    private javax.swing.JPanel painelCentral;
+    private javax.swing.JPanel painelNivelDificil;
+    private javax.swing.JPanel painelNivelFacil;
+    private javax.swing.JPanel painelNivelMedio;
+    private javax.swing.JPanel painelTopo;
     // End of variables declaration//GEN-END:variables
 }
